@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">Meal Splitter</string>
+    <string name="row_food">Food:</string>
+    <string name="row_people_eating">People eating:</string>
+    <string name="row_food_split">Food split =</string>
+    <string name="row_drink">Drink:</string>
+    <string name="row_people_drinking">People drinking:</string>
+    <string name="row_drink_split">Drink split =</string>
+    <string name="row_food_drink_total">Food &amp; Drink total =</string>
+    <string name="row_tax">Tax % (if separate):</string>
+    <string name="row_tip">Tip %:</string>
+    <string name="row_total_bill">Total bill =</string>
+    <string name="row_drinkers_pay">Drinkers each pay:</string>
+    <string name="row_non_drinkers_pay">Non-drinkers each pay:</string>
+    <string name="key_prev">Prev</string>
+    <string name="key_next">Next</string>
+    <string name="key_backspace">Delete</string>
+    <string name="problem_no_eaters">Enter how many people are eating.</string>
+    <string name="problem_no_drinkers">Enter how many people are drinking.</string>
+    <string name="problem_more_drinkers">Drinkers must be among the people eating.</string>
+    <string name="rounding_over">Rounded shares come to %1$s more than the bill.</string>
+    <string name="rounding_under">Rounded shares come to %1$s less than the bill.</string>
+</resources>
