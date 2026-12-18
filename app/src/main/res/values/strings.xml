@@ -20,4 +20,17 @@
     <string name="problem_more_drinkers">Drinkers must be among the people eating.</string>
     <string name="rounding_over">Rounded shares come to %1$s more than the bill.</string>
     <string name="rounding_under">Rounded shares come to %1$s less than the bill.</string>
+    <string name="key_about">About Meal Splitter</string>
+    <string name="about_done">Done</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_tagline">Split the bill fairly, so non-drinkers don\'t pay for the drinks.</string>
+    <string name="about_how_title">How the split works</string>
+    <string name="about_how_food">Food is shared between everyone eating.</string>
+    <string name="about_how_drink">Drinks are shared only between the people drinking.</string>
+    <string name="about_how_tip">The tip is a percentage of food and drink, shared equally by everyone eating.</string>
+    <string name="about_how_tax">Tax, if the bill shows it separately, is added to what each person had.</string>
+    <string name="about_privacy">No ads, no accounts, no tracking. Works offline.</string>
+    <string name="about_history">First released for iPhone in 2008.</string>
+    <string name="about_contact">support@iharwood.com</string>
+    <string name="about_copyright">© 2008–2026 iHarwood</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon version (Android 13+): the disc with the star cut out, tinted by the system. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,27 A27,27 0 1,1 53.99,27 Z M54.00,35.00 L58.76,48.45 L73.02,48.82 L61.70,57.50 L65.76,71.18 L54.00,63.10 L42.24,71.18 L46.30,57.50 L34.98,48.82 L49.24,48.45 Z" />
+</vector>

@@ -18,6 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -64,7 +67,7 @@ private val ROWS = listOf(
 )
 
 @Composable
-fun SplitterScreen(vm: SplitterViewModel = viewModel()) {
+fun SplitterScreen(onAbout: () -> Unit, vm: SplitterViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     val result = state.result
 
@@ -109,7 +112,7 @@ fun SplitterScreen(vm: SplitterViewModel = viewModel()) {
             }
         }
         StatusLine(result.problem, result.roundingDifference)
-        Keypad(vm)
+        Keypad(vm, onAbout)
     }
 }
 
@@ -153,25 +156,36 @@ private fun StatusLine(problem: SplitProblem?, rounding: BigDecimal) {
 }
 
 @Composable
-private fun Keypad(vm: SplitterViewModel) {
+private fun Keypad(vm: SplitterViewModel, onAbout: () -> Unit) {
     val rows: List<List<Pair<String, () -> Unit>>> = listOf(
         listOf("1" to { vm.key('1') }, "2" to { vm.key('2') }, "3" to { vm.key('3') }, "<-" to vm::backspace),
         listOf("4" to { vm.key('4') }, "5" to { vm.key('5') }, "6" to { vm.key('6') }, stringResource(R.string.key_prev) to vm::prev),
         listOf("7" to { vm.key('7') }, "8" to { vm.key('8') }, "9" to { vm.key('9') }, stringResource(R.string.key_next) to vm::next),
         listOf("." to { vm.key('.') }, "0" to { vm.key('0') }),
     )
+    val backspaceLabel = stringResource(R.string.key_backspace)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         rows.forEach { keys ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 keys.forEach { (label, onClick) ->
                     Button(
                         onClick = onClick,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).semantics {
+                            if (label == "<-") contentDescription = backspaceLabel
+                        },
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
                     ) { Text(label, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
                 }
-                repeat(4 - keys.size) { Spacer(Modifier.weight(1f)) }
+                repeat(3 - keys.size.coerceAtMost(3)) { Spacer(Modifier.weight(1f)) }
+                if (keys.size == 2) {
+                    // The original's ⓘ sat here, in the keypad's empty corner.
+                    val aboutLabel = stringResource(R.string.key_about)
+                    TextButton(
+                        onClick = onAbout,
+                        modifier = Modifier.weight(1f).semantics { contentDescription = aboutLabel },
+                    ) { Text("ⓘ", color = Color.White, fontSize = 30.sp) }
+                }
             }
         }
     }
