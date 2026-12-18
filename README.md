@@ -27,7 +27,7 @@ The same bill from the 2008 screenshot, giving the same answers, and the About s
   <img src="docs/android-about.png" alt="Meal Splitter for Android About screen" width="300">
 </p>
 
-It keeps the original's single screen and its own keypad (with **Prev** and **Next** to move between fields), so the phone's keyboard never hides the answers. Results update as you type. Buttons above the keypad set the tip to 10%, 12.5%, 15% or 20%, and the last tip % is remembered on the phone for next time. Tap **ⓘ** for the About screen.
+It keeps the original's single screen and its own keypad (with **Prev** and **Next** to move between fields), so the phone's keyboard never hides the answers. Results update as you type. Buttons above the keypad set the tip to 10%, 12.5%, 15% or 20%, and the last tip % is remembered on the phone for next time. **Share** sends a short summary of who pays what to any app, such as Messages or WhatsApp. Tap **ⓘ** for the About screen.
 
 ## How the split works
 

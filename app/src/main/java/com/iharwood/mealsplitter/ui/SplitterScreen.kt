@@ -19,6 +19,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import android.content.Intent
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import com.iharwood.mealsplitter.ResourceShareStrings
+import com.iharwood.mealsplitter.ShareMessage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.height
@@ -119,7 +124,15 @@ fun SplitterScreen(onAbout: () -> Unit, vm: SplitterViewModel = viewModel()) {
         StatusLine(result.problem, result.roundingDifference)
         TipPresets(state.text[InputField.TIP].orEmpty(), vm::setTip)
         Spacer(Modifier.height(6.dp))
-        Keypad(vm, onAbout)
+        val context = LocalContext.current
+        val shareText = remember(state) {
+            ShareMessage.build(state.toInput(), result, ResourceShareStrings(context.resources))
+        }
+        val chooserTitle = stringResource(R.string.share_chooser_title)
+        Keypad(vm, onAbout, shareText) { text ->
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            context.startActivity(Intent.createChooser(send, chooserTitle))
+        }
     }
 }
 
@@ -188,7 +201,7 @@ private fun TipPresets(currentTip: String, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun Keypad(vm: SplitterViewModel, onAbout: () -> Unit) {
+private fun Keypad(vm: SplitterViewModel, onAbout: () -> Unit, shareText: String?, onShare: (String) -> Unit) {
     val rows: List<List<Pair<String, () -> Unit>>> = listOf(
         listOf("1" to { vm.key('1') }, "2" to { vm.key('2') }, "3" to { vm.key('3') }, "<-" to vm::backspace),
         listOf("4" to { vm.key('4') }, "5" to { vm.key('5') }, "6" to { vm.key('6') }, stringResource(R.string.key_prev) to vm::prev),
@@ -209,8 +222,29 @@ private fun Keypad(vm: SplitterViewModel, onAbout: () -> Unit) {
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black),
                     ) { Text(label, fontSize = 22.sp, fontWeight = FontWeight.Bold) }
                 }
-                repeat(3 - keys.size.coerceAtMost(3)) { Spacer(Modifier.weight(1f)) }
                 if (keys.size == 2) {
+                    // Share sits in the keypad's empty slot; it is enabled once there is an answer.
+                    Button(
+                        onClick = { shareText?.let(onShare) },
+                        enabled = shareText != null,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = ResultBlue,
+                            contentColor = Color.White,
+                            disabledContainerColor = Color(0xFF333333),
+                            disabledContentColor = Color(0xFF777777),
+                        ),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+                    ) {
+                        Text(
+                            stringResource(R.string.key_share),
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
                     // The original's ⓘ sat here, in the keypad's empty corner.
                     val aboutLabel = stringResource(R.string.key_about)
                     TextButton(

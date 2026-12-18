@@ -22,6 +22,18 @@
     <string name="rounding_under">Rounded shares come to %1$s less than the bill.</string>
     <string name="tip_preset">%1$s%%</string>
     <string name="tip_preset_description">Set the tip to %1$s percent</string>
+    <string name="key_share">Share</string>
+    <string name="share_chooser_title">Share the split</string>
+    <string name="share_total">Total bill: %1$s</string>
+    <string name="share_total_with_tip">Total bill: %1$s (with a %2$s%% tip)</string>
+    <plurals name="share_drinkers">
+        <item quantity="one">%1$d drinker pays %2$s</item>
+        <item quantity="other">%1$d drinkers pay %2$s each</item>
+    </plurals>
+    <plurals name="share_non_drinkers">
+        <item quantity="one">%1$d non-drinker pays %2$s</item>
+        <item quantity="other">%1$d non-drinkers pay %2$s each</item>
+    </plurals>
     <string name="key_about">About Meal Splitter</string>
     <string name="about_done">Done</string>
     <string name="about_version">Version %1$s</string>
