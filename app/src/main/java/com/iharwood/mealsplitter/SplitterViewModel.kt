@@ -31,9 +31,14 @@ data class SplitterState(
         text[field]?.trimEnd('.')?.takeIf { it.isNotEmpty() }?.toBigDecimalOrNull()
 }
 
-class SplitterViewModel : ViewModel() {
+class SplitterViewModel(private val tipStore: TipStore = InMemoryTipStore()) : ViewModel() {
 
-    private val _state = MutableStateFlow(SplitterState())
+    private val _state = MutableStateFlow(
+        SplitterState().let { initial ->
+            val saved = tipStore.load()?.takeIf { isValidEntry(it, InputField.TIP.decimals) }
+            if (saved != null) initial.copy(text = initial.text + (InputField.TIP to saved)) else initial
+        }
+    )
     val state: StateFlow<SplitterState> = _state.asStateFlow()
 
     fun select(field: InputField) = _state.update { it.copy(selected = field) }
@@ -51,13 +56,31 @@ class SplitterViewModel : ViewModel() {
 
     fun backspace() = edit { current, _ -> current.dropLast(1) }
 
-    private fun edit(change: (String, InputField) -> String) = _state.update {
-        val field = it.selected
-        it.copy(text = it.text + (field to change(it.text[field].orEmpty(), field)))
+    /** A tip preset button: fills in the tip without moving the selection. */
+    fun setTip(percent: String) = setText(InputField.TIP, percent)
+
+    private fun edit(change: (String, InputField) -> String) {
+        val field = _state.value.selected
+        setText(field, change(_state.value.text[field].orEmpty(), field))
+    }
+
+    private fun setText(field: InputField, value: String) {
+        _state.update { it.copy(text = it.text + (field to value)) }
+        if (field == InputField.TIP) tipStore.save(value.trimEnd('.'))
     }
 
     companion object {
         private const val MAX_WHOLE_DIGITS = 6
+
+        /** Tip preset buttons, in percent. 12.5 is the usual UK service charge. */
+        val TIP_PRESETS = listOf("10", "12.5", "15", "20")
+
+        /** True for "", "15", "12.5": what the keypad itself could have typed. */
+        fun isValidEntry(text: String, decimals: Int): Boolean {
+            val pattern = if (decimals == 0) Regex("\\d{0,$MAX_WHOLE_DIGITS}")
+            else Regex("\\d{0,$MAX_WHOLE_DIGITS}(\\.\\d{0,$decimals})?")
+            return pattern.matches(text)
+        }
 
         /** Applies one keypad press, refusing anything that would not be a valid entry. */
         fun appendKey(current: String, c: Char, decimals: Int): String {

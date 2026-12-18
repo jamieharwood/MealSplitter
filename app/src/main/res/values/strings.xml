@@ -20,6 +20,8 @@
     <string name="problem_more_drinkers">Drinkers must be among the people eating.</string>
     <string name="rounding_over">Rounded shares come to %1$s more than the bill.</string>
     <string name="rounding_under">Rounded shares come to %1$s less than the bill.</string>
+    <string name="tip_preset">%1$s%%</string>
+    <string name="tip_preset_description">Set the tip to %1$s percent</string>
     <string name="key_about">About Meal Splitter</string>
     <string name="about_done">Done</string>
     <string name="about_version">Version %1$s</string>

@@ -17,7 +17,12 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.semantics.selected
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -112,6 +117,8 @@ fun SplitterScreen(onAbout: () -> Unit, vm: SplitterViewModel = viewModel()) {
             }
         }
         StatusLine(result.problem, result.roundingDifference)
+        TipPresets(state.text[InputField.TIP].orEmpty(), vm::setTip)
+        Spacer(Modifier.height(6.dp))
         Keypad(vm, onAbout)
     }
 }
@@ -153,6 +160,31 @@ private fun StatusLine(problem: SplitProblem?, rounding: BigDecimal) {
         fontSize = 13.sp,
         textAlign = TextAlign.Center,
     )
+}
+
+@Composable
+private fun TipPresets(currentTip: String, onPick: (String) -> Unit) {
+    val current = currentTip.trimEnd('.').toBigDecimalOrNull()
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        SplitterViewModel.TIP_PRESETS.forEach { preset ->
+            val chosen = current != null && current.compareTo(BigDecimal(preset)) == 0
+            val description = stringResource(R.string.tip_preset_description, preset)
+            OutlinedButton(
+                onClick = { onPick(preset) },
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = description
+                    selected = chosen
+                },
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.5.dp, Selected),
+                contentPadding = PaddingValues(vertical = 6.dp),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (chosen) Selected else Color.Transparent,
+                    contentColor = if (chosen) Color.Black else Selected,
+                ),
+            ) { Text(stringResource(R.string.tip_preset, preset), fontSize = 17.sp, fontWeight = FontWeight.Bold) }
+        }
+    }
 }
 
 @Composable
